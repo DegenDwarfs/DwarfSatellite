@@ -4,6 +4,12 @@ The Satellite will read the PlutoPawn contract data and aggregate it into a cent
 Load times on the Dwarf Pawn website will be drastically improved, compared to reading on-chain data for every request.
 The Satellite should update data on listing and loaning events, to prevent the data from going stale.
 
+<p align="center">
+<img src="https://github.com/DegenDwarfs/DwarfSatellite/blob/main/images/satellite.png" width="500">
+</p>
+
+<br>
+
 ### Obstacles
 We are used to using `ethers.js` and need to move to `web3.js`, since `ethers.js` will likely
 not be able to handle our volume. So this should be developed in `web3.js` or `web3.py`.
