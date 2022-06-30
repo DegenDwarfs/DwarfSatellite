@@ -1,0 +1,18 @@
+# Dwarf Satellite
+This Application facilitates the communitication between blockchain and PlutoPawn.
+The Satellite will read the PlutoPawn contract data and aggregate it into a centralized database.
+Load times on the Dwarf Pawn website will be drastically improved, compared to reading on-chain data for every request.
+The Satellite should update data on listing and loaning events, to prevent the data from going stale.
+
+### Obstacles
+We are used to using `ethers.js` and need to move to `web3.js`, since `ethers.js` will likely
+not be able to handle our volume. So this should be developed in `web3.js` or `web3.py`.
+
+### Objectives
+The database should sync all of the data from the contract into object oriented tables. Instead
+ of calling `loans()` until `loans.length()` is achieved and filtering out isActive, every time a 
+ web request is created. We can just do simple SQL queries like:
+
+> `SELECT * FROM loans WHERE isActive = ?;`
+
+> `SELECT * FROM listings WHERE lender = ? AND isActive = ?;`
