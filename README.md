@@ -33,13 +33,14 @@ The database should sync all of the data from the contract into object oriented 
 
 > loans
 
-| loan_id | borrower | lender | token | amount | interest | length | nft | nft_id | loan_date | expiration  
-| ---------- | -------- | ------ | ----- | ------ | -------- | ------ | --- | ------ | --------- | ---------
-| 0 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 7 | 0x005.. | 69 | 3 | 16576... | 16589...
+| loan_id | borrower | lender | token | amount | interest | length | nft | nft_id | loan_date | expiration | status
+| ---------- | -------- | ------ | ----- | ------ | -------- | ------ | --- | ------ | --------- | ------- | ------
+| 0 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 7 | 0x005.. | 69 | 3 | 16576... | 16589... | settled
+| 1 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 69 | 0x005.. | 69 | 3 | 16576... | 16589... | active
 
 
 > offers
 
-| offer_id | lender | token | amount | interest | length |
-| -------- | ------ | ----- | ------ | -------- | ------ |
-| 0 | 0x01.. | 0x004.. | 250 | 0.25 | 7 
+| offer_id | fk_listing_id | lender | token | amount | interest | length |
+| -------- | ------------- | ------ | ----- | ------ | -------- | ------ |
+| 1 | 0 | 0x01.. | 0x004.. | 250 | 0.25 | 7 
