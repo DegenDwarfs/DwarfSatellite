@@ -22,3 +22,24 @@ The database should sync all of the data from the contract into object oriented 
 > `SELECT * FROM loans WHERE isActive = ?;`
 
 > `SELECT * FROM listings WHERE lender = ? AND isActive = ?;`
+
+## Tables
+> listings
+
+| listing_id | creator | list_date | token | amount | interest | length | nft | nft_id | offer_count | list_date | is_active
+| ---------- | ------- | --------- | ----- | ------ | -------- | ------ | --- | ------ | ----------- | --------- | ---------
+| 0 | 0x01.. | 16567... | 0x004.. | 250 | 0.25 | 7 | 0x005.. | 69 | 3 | 16576... | true
+
+
+> loans
+
+| loan_id | borrower | lender | token | amount | interest | length | nft | nft_id | loan_date | expiration  
+| ---------- | -------- | ------ | ----- | ------ | -------- | ------ | --- | ------ | --------- | ---------
+| 0 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 7 | 0x005.. | 69 | 3 | 16576... | 16589...
+
+
+> offers
+
+| offer_id | lender | token | amount | interest | length |
+| -------- | ------ | ----- | ------ | -------- | ------ |
+| 0 | 0x01.. | 0x004.. | 250 | 0.25 | 7 
