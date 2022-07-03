@@ -19,9 +19,11 @@ The database should sync all of the data from the contract into object oriented 
  of calling `loans()` until `loans.length()` is achieved and filtering out isActive, every time a 
  web request is created. We can just do simple SQL queries like:
 
-> `SELECT * FROM loans WHERE isActive = ?;`
+> SELECT * FROM loans WHERE isActive = ?;
 
-> `SELECT * FROM listings WHERE lender = ? AND isActive = ?;`
+> SELECT * FROM listings WHERE lender = ? AND isActive = ?;
+
+> SELECT COUNT(*) FROM loans WHERE nft = ?;
 
 ## Tables
 > listings
@@ -35,8 +37,8 @@ The database should sync all of the data from the contract into object oriented 
 
 | loan_id | borrower | lender | token | amount | interest | length | nft | nft_id | loan_date | expiration | status
 | ---------- | -------- | ------ | ----- | ------ | -------- | ------ | --- | ------ | --------- | ------- | ------
-| 0 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 7 | 0x005.. | 69 | 3 | 16576... | 16589... | settled
-| 1 | 0x01.. | 0x02.. | 16567... | 0x004.. | 250 | 0.25 | 69 | 0x005.. | 69 | 3 | 16576... | 16589... | active
+| 0 | 0x01.. | 0x02.. | 16567... | 250 | 0.25 | 7 | 0x005.. | 69 | 16576... | 16589... | settled
+| 1 | 0x01.. | 0x02.. | 16567... | 250 | 0.25 | 69 | 0x005.. | 69 | 16576... | 16589... | active
 
 
 > offers
