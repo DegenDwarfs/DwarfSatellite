@@ -1,0 +1,5 @@
+DROP DATABASE IF EXISTS DwarfSatellite;
+
+CREATE DATABASE DwarfSatellite;
+
+GO
