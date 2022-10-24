@@ -1,4 +1,4 @@
-
+USE DwarfSatellite;
 
 DROP TABLE IF EXISTS Listings;
 
