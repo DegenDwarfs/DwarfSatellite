@@ -1,0 +1,38 @@
+{
+  "name": "thedwarfsatellite",
+  "version": "0.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node src/Bot.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DegenDwarfs/DwarfSatellite.git"
+  },
+  "author": "Teufel",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DegenDwarfs/DwarfSatellite/issues"
+  },
+  "homepage": "https://github.com/DegenDwarfs/DwarfSatellite#readme",
+  "dependencies": {
+    "@discordjs/builders": "^0.12.0",
+    "@keyv/sqlite": "^3.0.1",
+    "discord.js": "^13.6.0",
+    "dotenv": "^16.0.0",
+    "ethers": "^5.6.4",
+    "express": "^4.18.1",
+    "keyv": "^4.2.1",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.14",
+    "@types/node": "^17.0.23",
+    "@typescript-eslint/eslint-plugin": "^5.17.0",
+    "@typescript-eslint/parser": "^5.17.0",
+    "eslint": "^8.12.0",
+    "ts-node": "^10.7.0",
+    "typescript": "^4.6.3"
+  }
+}
