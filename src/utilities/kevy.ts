@@ -2,8 +2,9 @@ import Keyv from "keyv";
 
 export enum DatabaseKeys {
     keywords = "keywords",
+    listings = "listings",
 }
 
-export function database(guildID: string): Keyv {
-    return new Keyv("sqlite://database/database.sqlite", { namespace: `${guildID}-database` });
+export function database(): Keyv {
+    return new Keyv("sqlite://database/database.sqlite");
 }
