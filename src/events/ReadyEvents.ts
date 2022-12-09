@@ -1,7 +1,7 @@
 import { Client, Constants } from "discord.js";
 import { log } from "../utilities/log";
 import { Event } from "../datamodel/Event";
-import { fetchListingsCreatedData } from "../dataprocessing/listings/listingsCreated";
+import { fetchListingsCreatedData } from "../dataProcessing/listings/listingsCreated";
 
 export const ReadyEvent: Event = {
     name: Constants.Events.CLIENT_READY,

@@ -4,6 +4,7 @@ import { botTokenID } from "./utilities/dotenv";
 import { log } from "./utilities/log";
 import express = require("express");
 import { AddressInfo } from "net";
+import { APIs } from "./APIs";
 
 console.log("Bot is starting...");
 
@@ -27,9 +28,9 @@ client.login(botTokenID);
 
 const app = express();
 
-app.get("/", function (req, res) {
-   res.send("Hello World");
-});
+for (const api of APIs) {
+    app.get(api.path, (...args) => api.handler(...args));
+}
 
 const server = app.listen(8081, function () {
    const host = (server.address() as AddressInfo).address;
