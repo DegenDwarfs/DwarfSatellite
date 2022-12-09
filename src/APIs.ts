@@ -1,6 +1,8 @@
-import { HelloWorldAPI } from "./apis/HelloWorld";
+import { HelloWorldAPI } from "./apis/HelloWorldAPI";
+import { ShowListingsAPI } from "./apis/ShowListingsAPI";
 import { API } from "./datamodel/API";
 
 export const APIs: API[] = [
-    HelloWorldAPI
+    HelloWorldAPI,
+    ShowListingsAPI
 ];

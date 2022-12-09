@@ -54,7 +54,20 @@ async function processCreatedListingLog(listings: Listing[], entry: Log) {
     const listingsID = BigNumber.from(plutoPawnContract.interface.parseLog(entry).args["id"]).toNumber();
     const listing: Listing = await plutoPawnContract.listings(listingsID);
     if (listing.isActive) {
-        listings.push(listing);
+        listings.push({
+            id: listing.id,
+            listDate: listing.listDate,
+            creator: listing.creator,
+            isActive: listing.isActive,
+            tokenAddress: listing.tokenAddress,
+            loanAmount: listing.loanAmount,
+            loanLength: listing.loanLength,
+            interestRate: listing.interestRate,
+            nftAddress: listing.nftAddress,
+            nftId: listing.nftId,
+            offerCount: listing.offerCount,
+            signer: listing.signer
+        } as Listing);
     }
 }
 
