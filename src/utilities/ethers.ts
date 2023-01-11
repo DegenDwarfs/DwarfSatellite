@@ -15,7 +15,8 @@ export const plutoPawnContractInterface = new ethers.utils.Interface(abi);
 
 export enum LogTopic {
     transfer = "Transfer(address,address,uint256)",
-    listingCreated = "ListingCreated(uint256,address,address)"
+    listingCreated = "ListingCreated(uint256,address,address)",
+    listingAccepted = "ListingAccepted(uint256,address,address,uint256)",
 }
 
 export enum LogDataABI {

@@ -40,6 +40,16 @@ export async function fetchListingsCreatedData() {
         },
         onListingCreated
     );
+    
+    provider.on(
+        {
+            address: satelliteContractAddress,
+            topics: [
+                ethers.utils.id(LogTopic.listingAccepted)
+            ]
+        },
+        onListingAccepted
+    );
 }
 
 function processCreatedListingLogs(listings: Listing[], logs: Log[]) {
@@ -71,9 +81,26 @@ async function processCreatedListingLog(listings: Listing[], entry: Log) {
     }
 }
 
+async function processListingAcceptedLog(listings: Listing[], entry: Log) {
+    const listingsID = BigNumber.from(plutoPawnContract.interface.parseLog(entry).args["id"]).toNumber();
+    const listingIndex = listings.findIndex(element => BigNumber.from(element.id).toNumber() === listingsID);
+    if (listingIndex > -1) {
+        const listing: Listing = listings[listingIndex];
+        listing.isActive = false;
+        listings[listingIndex] = listing;
+    }
+}
+
 async function onListingCreated(log: Log) {
     const listings = await database().get(DatabaseKeys.listings) as Listing[];
     await processCreatedListingLog(listings, log);
+    await database().set(DatabaseKeys.listings, listings);
+    currentBlock = await provider.getBlockNumber();
+}
+
+async function onListingAccepted(log: Log) {
+    const listings = await database().get(DatabaseKeys.listings) as Listing[];
+    await processListingAcceptedLog(listings, log);
     await database().set(DatabaseKeys.listings, listings);
     currentBlock = await provider.getBlockNumber();
 }
